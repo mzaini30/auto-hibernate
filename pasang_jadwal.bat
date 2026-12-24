@@ -72,11 +72,11 @@ powershell -NoProfile -ExecutionPolicy Bypass -Command ^
   "  Register-ScheduledTask -TaskName 'AutoRestart_RabuMinggu' -Action $actRest -Trigger $trigRest -Settings $setRest -User 'SYSTEM' -RunLevel Highest -Force | Out-Null; " ^
   "  Write-Host '[4/6] Menjadwalkan Auto-Hibernate (Setiap Hari 23:00)...' -ForegroundColor Cyan; " ^
   "  $actHib = New-ScheduledTaskAction -Execute 'shutdown.exe' -Argument '/h /f'; " ^
-  "  $trigHib = New-ScheduledTaskTrigger -Daily -At (Get-Date -Hour 23 -Minute 0 -Second 0); " ^
+  "  $trigHib = New-ScheduledTaskTrigger -Daily -At (Get-Date -Hour 23 -Minute 59 -Second 0); " ^
   "  $setHib = New-ScheduledTaskSettingsSet -WakeToRun -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries; " ^
   "  Register-ScheduledTask -TaskName 'AutoHibernate_Malam' -Action $actHib -Trigger $trigHib -Settings $setHib -User 'SYSTEM' -RunLevel Highest -Force | Out-Null; " ^
   "  Write-Host '[5/6] Menjadwalkan Auto-Wake (Setiap Hari 06:00)...' -ForegroundColor Cyan; " ^
-  "  $wakeAt = Get-Date -Hour 6 -Minute 0 -Second 0; " ^
+  "  $wakeAt = Get-Date -Hour 5 -Minute 0 -Second 0; " ^
   "  if ((Get-Date) -ge $wakeAt) { $wakeAt = $wakeAt.AddDays(1) }; " ^
   "  $actWake = New-ScheduledTaskAction -Execute 'cmd.exe' -Argument '/c exit'; " ^
   "  $trigWake = New-ScheduledTaskTrigger -Daily -At $wakeAt; " ^
